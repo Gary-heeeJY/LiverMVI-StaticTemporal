@@ -1,6 +1,6 @@
 # LiverMVI-StaticTemporal
 
-A PyTorch implementation of the 05 Static + Temporal model for predicting microvascular invasion from liver MRI features.
+A PyTorch implementation that combines static and temporal liver MRI features to predict microvascular invasion.
 
 ## Install
 
