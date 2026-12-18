@@ -39,6 +39,18 @@ def main():
             np.savez(feature, **arrays)
             writer.writerow((case_id, label, feature.relative_to(output).as_posix()))
 
+    with (output / "clinical.csv").open("x", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("case_id", "label", "feature_path", "age", "sex", "hbv", "plt",
+                         "albumin", "ast", "ggt", "afp", "alt", "alp", "tbil", "pt", "ca199"))
+        for i in range(CASE_COUNT):
+            cid = f"synthetic_{i:03d}"
+            writer.writerow((cid, i % 2, f"features/{cid}.npz", int(rng.integers(35, 80)),
+                             int(rng.integers(2)), int(rng.integers(2)), rng.uniform(90, 300),
+                             rng.uniform(30, 50), rng.uniform(15, 90), rng.uniform(20, 130),
+                             rng.uniform(1, 300), rng.uniform(12, 90), "" if i % 4 == 0 else rng.uniform(40, 120),
+                             rng.uniform(5, 24), rng.uniform(10, 16), rng.uniform(5, 45)))
+
     print(f"Wrote {CASE_COUNT} synthetic cases to {output / 'manifest.csv'}")
 
 

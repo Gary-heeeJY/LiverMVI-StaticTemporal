@@ -152,8 +152,8 @@ def main():
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--weight-decay", type=float, default=5e-3)
-    parser.add_argument("--train-seed", type=int, default=262144)
-    parser.add_argument("--split-seed", type=int, default=16384, help="Record the seed used to generate the input folds")
+    parser.add_argument("--train-seed", type=int, default=512)
+    parser.add_argument("--split-seed", type=int, default=123, help="Record the seed used to generate the input folds")
     train(parser.parse_args())
 
 

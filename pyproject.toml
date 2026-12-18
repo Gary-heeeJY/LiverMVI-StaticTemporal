@@ -4,18 +4,21 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ssrm-mvi"
-version = "0.1.0"
-description = "Static and temporal MARS feature model for research on MVI prediction"
+version = "0.2.0"
+description = "MRI, clinical and fusion models for research on MVI prediction"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26,<3",
     "safetensors>=0.4,<1",
-    "scikit-learn>=1.5,<2",
+    "scikit-learn>=1.5,<1.8",
+    "scipy>=1.10,<2",
     "torch>=2.5,<3",
 ]
 
 [project.scripts]
+ssrm-mvi-clinical = "ssrm_mvi.multimodal:main"
+ssrm-mvi-train-clinical = "ssrm_mvi.train_clinical:main"
 ssrm-mvi-train = "ssrm_mvi.train:main"
 ssrm-mvi-predict = "ssrm_mvi.predict:main"
 

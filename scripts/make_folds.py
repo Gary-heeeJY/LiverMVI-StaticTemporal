@@ -42,7 +42,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True, help="Development-only CSV")
     parser.add_argument("--output-dir", type=Path, required=True, help="New directory for the fold CSVs")
-    parser.add_argument("--split-seed", type=int, default=16384, help="Seed for membership shuffling")
+    parser.add_argument("--split-seed", type=int, default=123, help="Seed for membership shuffling")
     args = parser.parse_args()
 
     case_ids, labels = read_development_manifest(args.manifest)
